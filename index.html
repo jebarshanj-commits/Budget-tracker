@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <style>
+        #foodregister {
+            display: none;
+            margin-top: 50px;
+            margin-left: 5%;
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <h2>Budget Tracker</h2>
+        <table cellpadding="10px">
+            <tr>
+                <td>Description :</td>
+                <td><input type="text" id="description"></td>
+            </tr>
+            <tr>
+                <td>Amount :</td>
+                <td><input type="number" id="amount" onkeyup="checkExpense()"></td>
+            </tr>
+            <tr>
+                <td>Categories :</td>
+
+                <td><select name="categories" id="categories" style="width: 170px; height: 30px;" onchange="checkExpense()">
+                        <option>Food</option>
+                        <option>Transport</option>
+                        <option>Entertainment</option>
+                    </select>
+                </td>
+
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center;"><button onclick="addFood(event)"
+                        style="background-color: aqua; padding: 3px; width: 100px;">ADD</button></td>
+            </tr>
+        </table>
+
+
+        <table cellpadding="10px" id="foodregister">
+            <tr>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Categories</th>
+                <th>Action</th>
+            </tr>
+            <tfoot>
+                <tr>
+                    <td>Total</td>
+                    <td><input type="number" id="total"></td>
+                </tr>
+            </tfoot>
+
+
+
+
+        </table>
+    </center>
+    <script src="script.js"></script>
+
+       
+    </script>
+
+</body>
+
+</html>
