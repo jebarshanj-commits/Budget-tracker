@@ -1,121 +1,101 @@
- let totalamount = 0;
-        window.onload = function () {
-
-            let savedData = JSON.parse(localStorage.getItem("budgetData")) || [];
-
-            if (savedData.length > 0) {
-                document.getElementById('foodregister').style.display = 'table';
-            }
-
-            savedData.forEach(item => {
-                createRow(item.description, item.amount, item.category);
-                totalamount += Number(item.amount);
-            });
-
-            document.getElementById("total").value = totalamount;
-        };
 
 
 
-        function saveToLocalStorage() {
 
-            let rows = document.querySelectorAll("#foodregister tr");
-            let data = [];
+window.onload = function () {
 
-            rows.forEach((row, index) => {
-                if (index !== 0 && !row.closest("tfoot")) {
-                    let cells = row.cells;
-                    data.push({
-                        description: cells[0].innerText,
-                        amount: cells[1].innerText,
-                        category: cells[2].innerText
-                    });
-                }
-            });
+    budget = JSON.parse(localStorage.getItem("budgetData")) || [];
 
-            localStorage.setItem("budgetData", JSON.stringify(data));
-        }
+    budget.forEach(item => {
+        addFood(item);
+    })
 
+}
 
+var description = document.getElementById('description')
+const amount = document.getElementById('amount')
+var categories = document.getElementById('categories')
+var total = document.getElementById('total')
+var table = document.getElementById('foodregister')
+var totalamount = 0;
 
-        function createRow(desc, amt, cat) {
+var button = document.getElementById('addbutton');
 
-            var table = document.getElementById('foodregister');
-
-            var row = document.createElement('tr');
-            row.innerHTML = `
-        <td>${desc}</td>
-        <td>${amt}</td>
-        <td>${cat}</td>
-        <td>
-            <button onclick="deleteFood(event)" 
-            style="background-color: red; color: white;">
-            Delete
-            </button>
-        </td>
-    `;
-
-            // Insert before Total row
-            table.insertBefore(row, table.querySelector("tfoot"));
-        }
+var budget = [];
 
 
 
-        function addFood(event) {
+button.addEventListener('click', () => {
 
-            document.getElementById('foodregister').style.display = 'table'
-            var description = document.getElementById('description')
-            const amount = document.getElementById('amount')
-            var categories = document.getElementById('categories')
-            var total = document.getElementById('total')
+    let data = {
+        description: description.value,
+        amount: amount.value,
+        category: categories.value
+    }
+    budget.push(data);
 
-            var table = document.getElementById('foodregister')
-            if (description.value == "" || amount.value == "" || categories.value == "") {
-                alert("Please fill all the fields")
-                return
-            }
-
-            var row = document.createElement('tr')
-            row.innerHTML = `<td>${description.value}</td><td>${amount.value}</td><td>${categories.value}</td><td><button onclick="deleteFood(event)" style="background-color: red; color: white;">Delete</button></td>`
-
-            table.insertBefore(row, table.querySelector("tfoot"));
-
-            totalamount += Number(amount.value);
-            total.value = totalamount;
-
-            saveToLocalStorage();
+    console.log(budget);
+    addFood(data);
 
 
-        }
+});
+
+function addFood(item) {
 
 
-        function checkExpense() {
-
-            var amount = document.getElementById("amount");
-            var categories = document.getElementById("categories");
+    var row = document.createElement('tr')
 
 
-            categories.style.backgroundColor = "";
-
-            if (categories.value == "Entertainment" && Number(amount.value) > 1000) {
-                categories.style.backgroundColor = "red";
-            }
-        }
-
-        function deleteFood(event) {
-
-            var row = event.target.parentElement.parentElement;
+    row.innerHTML = `
+                     <td>${item.description}</td>
+                     <td>${item.amount}</td>
+                     <td>${item.category}</td>
+                      <td>
+                         <button style="background-color: red; color: white;" onclick = "deleteFood(event)">Delete
+                         </button>
+                     </td>`;
 
 
-            var amountValue = row.cells[1].innerText;
+    table.insertBefore(row, table.querySelector("tfoot"));
+
+    totalamount = totalamount + Number(item.amount);
+    total.value = totalamount;
+    localStorage.setItem("budgetData", JSON.stringify(budget));
+
+}
 
 
-            totalamount = totalamount - Number(amountValue);
+function checkExpense() {
+
+    var amount = document.getElementById("amount");
+    var categories = document.getElementById("categories");
 
 
-            document.getElementById("total").value = totalamount;
+    categories.style.backgroundColor = "";
+
+    if (categories.value == "Entertainment" && Number(amount.value) > 1000) {
+        categories.style.backgroundColor = "red";
+    }
+}
+
+function deleteFood(event) {
+
+    var row = event.target.parentElement.parentElement;
+
+    var amount = row.cells[1].innerHTML;
+
+    var rowIndex = row.rowIndex - 1;
+
+    budget.splice(rowIndex, 1);
+
+    totalamount = totalamount - Number(amount);
+    total.value = totalamount;
+
+    localStorage.setItem("budgetData", JSON.stringify(budget));
+
+    row.remove();
 
 
-            row.remove();
-            saveToLocalStorage();
-        }
+
+}
+
